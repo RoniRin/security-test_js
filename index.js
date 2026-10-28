@@ -40,7 +40,7 @@ app.listen(PORT, () => {
 
 
     // 5. Показываем сотруднику страницу-предупреждение
-    res.send(`!DOCTYPE html>
+    res.send(`<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
