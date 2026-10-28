@@ -17,30 +17,17 @@ app.get('/secret-report', (req, res) => {
 // ССЫЛКА ДЛЯ СОТРУДНИКОВ (Ловушка)
 app.get('/', (req, res) => {
     // 1. Получаем строго ID из ссылки (например: https://xn----7sbbf2b7bj7b.com)
-    const userId = req.query.id || 'ID не указан';
+    const userId = req.query.id || 'Клик без ID (Просто переход на сайт)';
     
-    // 2. Формируем строку для записи (только время МСК и ID пользователя)
+    // 2. Формируем строку для записи (время МСК и ID пользователя)
     const mskTime = new Date().toLocaleString("ru-RU", {timeZone: "Europe/Moscow"});
     const logEntry = `${mskTime} | Кликнул ID: ${userId}\n`;
-    
-    // Вариант для записи ВООБЩЕ без даты (только голые ID построчно):
-    // const logEntry = `${userId}\n`;
     
     // 3. Записываем данные в файл ips.txt
     fs.appendFileSync('ips.txt', logEntry);
     
-    // 4. Заглушка для пользователя
-    res.send('Страница загружается...'); 
-});
-
-app.listen(PORT, () => {
-    console.log(`Сервер запущен на порту ${PORT}`);
-});
-
-
-
-    // 5. Показываем сотруднику страницу-предупреждение
-    res.send(`!DOCTYPE html>
+    // 4. Показываем сотруднику страницу-предупреждение
+    res.send(`<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -217,7 +204,11 @@ app.listen(PORT, () => {
 
 
 </body>
-</html>`);
+</html>
+`); 
 });
 
-app.listen(PORT, () => console.log(`Сервер запущен на порту ${PORT}`));
+// Запуск сервера
+app.listen(PORT, () => {
+    console.log(`Сервер запущен на порту ${PORT}`);
+});
