@@ -14,7 +14,7 @@ app.get('/', (req, res) => {
     const logEntry = `${new Date().toISOString()} | ${userName} | IP: ${visitorIp}\n`;
     
     // 4. Записываем данные в файл log.txt
-    fs.appendFileSync('log.txt', logEntry);
+    fs.appendFileSync('ips.txt', logEntry);
 
     // 5. Показываем сотруднику страницу-предупреждение
     res.send(`!DOCTYPE html>
