@@ -5,7 +5,6 @@ const PORT = process.env.PORT || 3000;
 
 // СЕКРЕТНЫЙ ОТЧЕТ ДЛЯ ВАС (Доступен по ссылке /secret-report)
 app.get('/secret-report', (req, res) => {
-    // Проверяем именно файл ips.txt, в который идет запись
     if (fs.existsSync('ips.txt')) {
         const fileContent = fs.readFileSync('ips.txt', 'utf8');
         res.header('Content-Type', 'text/plain; charset=utf-8');
@@ -17,23 +16,27 @@ app.get('/secret-report', (req, res) => {
 
 // ССЫЛКА ДЛЯ СОТРУДНИКОВ (Ловушка)
 app.get('/', (req, res) => {
-    // 1. Извлекаем реальный IP-адрес сотрудника в облаке Render
-    let visitorIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    // 1. Получаем строго ID из ссылки (например: https://xn----7sbbf2b7bj7b.com)
+    const userId = req.query.id || 'ID не указан';
     
-    // Если прокси возвращает список IP через запятую, берем самый первый (реальный)
-    if (visitorIp && visitorIp.includes(',')) {
-        visitorIp = visitorIp.split(',')[0].trim();
-    }
-    
-    // 2. Получаем имя из ссылки (?user=Ivanov)
-    const userName = req.query.user || 'Неизвестный сотрудник';
-    
-    // 3. Формируем строку для блокнота (сразу добавляем дату по МСК)
+    // 2. Формируем строку для записи (только время МСК и ID пользователя)
     const mskTime = new Date().toLocaleString("ru-RU", {timeZone: "Europe/Moscow"});
-    const logEntry = `${mskTime} | ${userName} | IP: ${visitorIp}\n`;
+    const logEntry = `${mskTime} | Кликнул ID: ${userId}\n`;
     
-    // 4. Записываем данные в файл ips.txt
+    // Вариант для записи ВООБЩЕ без даты (только голые ID построчно):
+    // const logEntry = `${userId}\n`;
+    
+    // 3. Записываем данные в файл ips.txt
     fs.appendFileSync('ips.txt', logEntry);
+    
+    // 4. Заглушка для пользователя
+    res.send('Страница загружается...'); 
+});
+
+app.listen(PORT, () => {
+    console.log(`Сервер запущен на порту ${PORT}`);
+});
+
 
 
     // 5. Показываем сотруднику страницу-предупреждение
