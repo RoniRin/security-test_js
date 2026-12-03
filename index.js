@@ -160,7 +160,7 @@ app.get('/', (req, res) => {
     <section class="grid flex-1 items-center gap-12 py-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)] lg:gap-16 lg:py-14" aria-labelledby="training-title">
       <figure class="m-0">
         <div class="cat-frame">
-          <img src="/cat.png" alt="Мем с котом" referrerpolicy="no-referrer" decoding="async">
+          <img src="cat.png" alt="Мем с котом" referrerpolicy="no-referrer" decoding="async">
         </div>
         <figcaption class="mt-5 max-w-md text-sm leading-6 text-[#5a6a60]">
           Знакомое и привлекательное предложение в письме может оказаться приманкой. Перед переходом остановитесь и проверьте источник.
