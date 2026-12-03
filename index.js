@@ -4,11 +4,8 @@ const path = require('path');
 const app = express();
 
 // Отдаём картинку (сработает, даже если cat.png в папке public или в корне)
-app.get('/publick/cat.png', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'cat.png'), (err) => {
-        if (err) res.sendFile(path.join(__dirname, 'cat.png'));
-    });
-});
+
+
 
 app.get('/', (req, res) => {
     const userId = req.query.id || 'Клик без ID (Просто переход на сайт)';
@@ -146,7 +143,7 @@ app.get('/', (req, res) => {
     <section class="grid flex-1 items-center gap-12 py-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)] lg:gap-16 lg:py-14" aria-labelledby="training-title">
       <figure class="m-0">
         <div class="cat-frame">
-          <img src="/publick/cat.png" alt="Мем с котом" referrerpolicy="no-referrer" decoding="async">
+          <img src="https://habrastorage.org/r/w1560/getpro/habr/upload_files/f66/862/ecf/f66862ecf2401ae911a81fb3dbb29640.png" alt="Мем с котом" referrerpolicy="no-referrer" decoding="async">
         </div>
         <figcaption class="mt-5 max-w-md text-sm leading-6 text-[#5a6a60]">
           Знакомое и привлекательное предложение в письме может оказаться приманкой. Перед переходом остановитесь и проверьте источник.
