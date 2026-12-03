@@ -5,7 +5,7 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.get('/cat.png', (req, res) => {
+app.get('cat.png', (req, res) => {
   res.sendFile(path.join(__dirname, 'cat.png'));
 });
 
