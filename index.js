@@ -25,7 +25,11 @@ app.get('/', (req, res) => {
     
     fs.appendFileSync('ips.txt', logEntry);
     
-
+    const path = require('path');
+    
+    app.get('/cat.png', (req, res) => {
+      res.sendFile(path.join(__dirname, 'cat.png'));
+    });
     res.send(`<!DOCTYPE html>
 <html lang="ru">
 <head>
