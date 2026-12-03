@@ -3,7 +3,7 @@ const fs = require('fs');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// СЕКРЕТНЫЙ ОТЧЕТ ДЛЯ ВАС (Доступен по ссылке /secret-report)
+
 app.get('/secret-report', (req, res) => {
     if (fs.existsSync('ips.txt')) {
         const fileContent = fs.readFileSync('ips.txt', 'utf8');
@@ -14,19 +14,18 @@ app.get('/secret-report', (req, res) => {
     }
 });
 
-// ССЫЛКА ДЛЯ СОТРУДНИКОВ (Ловушка)
+
 app.get('/', (req, res) => {
-    // 1. Получаем строго ID из ссылки (например: https://xn----7sbbf2b7bj7b.com)
+   
     const userId = req.query.id || 'Клик без ID (Просто переход на сайт)';
     
-    // 2. Формируем строку для записи (время МСК и ID пользователя)
+   
     const mskTime = new Date().toLocaleString("ru-RU", {timeZone: "Europe/Moscow"});
     const logEntry = `${mskTime} | Кликнул ID: ${userId}\n`;
     
-    // 3. Записываем данные в файл ips.txt
     fs.appendFileSync('ips.txt', logEntry);
     
-    // 4. Показываем сотруднику страницу-предупреждение
+
     res.send(`<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -155,7 +154,7 @@ app.get('/', (req, res) => {
     <section class="grid flex-1 items-center gap-12 py-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)] lg:gap-16 lg:py-14" aria-labelledby="training-title">
       <figure class="m-0">
         <div class="cat-frame">
-          <img src="https://habrastorage.org/r/w1560/getpro/habr/upload_files/f66/862/ecf/f66862ecf2401ae911a81fb3dbb29640.png" alt="Мем с котом: «Когда предлагают халявных рыбов, но ссылка явно фишинговая». Кот говорит: «Не бойся, я друг!»" referrerpolicy="no-referrer" decoding="async">
+          <img src=/cat.png" alt="Мем с котом" referrerpolicy="no-referrer" decoding="async">
         </div>
         <figcaption class="mt-5 max-w-md text-sm leading-6 text-[#5a6a60]">
           Знакомое и привлекательное предложение в письме может оказаться приманкой. Перед переходом остановитесь и проверьте источник.
