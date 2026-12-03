@@ -1,8 +1,13 @@
 const express = require('express');
 const fs = require('fs');
+const path = require('path');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.get('/cat.png', (req, res) => {
+  res.sendFile(path.join(__dirname, 'cat.png'));
+});
 
 app.get('/secret-report', (req, res) => {
     if (fs.existsSync('ips.txt')) {
@@ -25,11 +30,8 @@ app.get('/', (req, res) => {
     
     fs.appendFileSync('ips.txt', logEntry);
     
-    const path = require('path');
     
-    app.get('/cat.png', (req, res) => {
-      res.sendFile(path.join(__dirname, 'cat.png'));
-    });
+
     res.send(`<!DOCTYPE html>
 <html lang="ru">
 <head>
