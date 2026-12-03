@@ -5,41 +5,45 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// 1. Раздача картинки с проверкой наличия файла
 app.get('/cat.png', (req, res) => {
-  res.sendFile(path.join(__dirname, 'cat.png'));
+  const catPath = path.join(__dirname, 'cat.png');
+  if (fs.existsSync(catPath)) {
+    res.sendFile(catPath);
+  } else {
+    console.error('Ошибка 404: Файл не найден по пути ->', catPath);
+    res.status(404).send('Файл cat.png не найден на сервере');
+  }
 });
 
+// 2. Просмотр отчета
 app.get('/secret-report', (req, res) => {
-    if (fs.existsSync('ips.txt')) {
-        const fileContent = fs.readFileSync('ips.txt', 'utf8');
-        res.header('Content-Type', 'text/plain; charset=utf-8');
-        res.send(fileContent);
-    } else {
-        res.send('Блокнот пока пуст. Кликов еще не было.');
-    }
+  const logPath = path.join(__dirname, 'ips.txt');
+  if (fs.existsSync(logPath)) {
+    const fileContent = fs.readFileSync(logPath, 'utf8');
+    res.header('Content-Type', 'text/plain; charset=utf-8');
+    res.send(fileContent);
+  } else {
+    res.send('Блокнот пока пуст. Кликов еще не было.');
+  }
 });
 
-
+// 3. Главная страница
 app.get('/', (req, res) => {
-   
-    const userId = req.query.id || 'Клик без ID (Просто переход на сайт)';
-    
-   
-    const mskTime = new Date().toLocaleString("ru-RU", {timeZone: "Europe/Moscow"});
-    const logEntry = `${mskTime} | Кликнул ID: ${userId}\n`;
-    
-    fs.appendFileSync('ips.txt', logEntry);
-    
-    
+  const userId = req.query.id || 'Клик без ID (Просто переход на сайт)';
+  const mskTime = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
+  const logEntry = `${mskTime} | Кликнул ID: ${userId}\n`;
 
-    res.send(`<!DOCTYPE html>
+  fs.appendFileSync(path.join(__dirname, 'ips.txt'), logEntry);
+
+  res.send(`<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Учебная тренировка по информационной безопасности</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     :root {
       --ink: #19221d;
@@ -116,21 +120,6 @@ app.get('/', (req, res) => {
       line-height: 1;
     }
 
-    .report-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .7rem;
-      color: #fff;
-      background: var(--forest);
-      padding: .9rem 1.15rem;
-      font-weight: 750;
-      text-decoration: none;
-      transition: transform .2s ease, background .2s ease;
-    }
-
-    .report-link:hover { background: #174735; transform: translateY(-2px); }
-    .report-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-
     @keyframes reveal-image {
       from { opacity: 0; transform: translateY(22px) rotate(-1.5deg); }
       to { opacity: 1; transform: translateY(0) rotate(0); }
@@ -176,8 +165,8 @@ app.get('/', (req, res) => {
           Ничего страшного: данная ссылка не запрашивает пароли, не загружает файлы и не запускает сторонние программы.
         </p>
 
-<p class="mt-9 max-w-xl text-lg leading-8 text-[#445249] sm:text-xl">
-         Чтобы в бущем уверенно отличать учебные тесты от настоящих ловушек злоумышленников, ознакомьтесь с памяткой ниже:
+        <p class="mt-9 max-w-xl text-lg leading-8 text-[#445249] sm:text-xl">
+          Чтобы в будущем уверенно отличать учебные тесты от настоящих ловушек злоумышленников, ознакомьтесь с памяткой ниже:
         </p>
 
         <div class="mt-8 max-w-xl">
@@ -194,26 +183,14 @@ app.get('/', (req, res) => {
             <p class="m-0 text-[15px] leading-6 text-[#354239]"><strong class="text-[#19221d]">Если сомневаетесь, уточните запрос по известному каналу</strong> или перешлите письмо в отдел обеспечения безопасности.</p>
           </div>
         </div>
-
-        <p class="mt-4 max-w-xl text-lg font-bold leading-8 text-[#1f5d46]">
-          Пожалуйста, прямо сейчас сообщите в отдел обеспечения безопасности (Тел:448 или почта:v.popova@air-burg.ru). Это нужно для проверки скорости реагирования специалиста по информационной бехопасности
-        </p>
       </div>
     </section>
-
-    <footer class="flex flex-col justify-between gap-2 border-t border-[#d5ddd0] pt-4 text-xs leading-5 text-[#5a6a60] sm:flex-row sm:items-center">
-      <span>Тренировка по повышению осведомлённости сотрудников и проверки скорости реагирования специалиста ИБ</span>
-      <span>Переход по ссылке зафиксирован только для результатов тренировки</span>
-    </footer>
   </main>
-
-
 </body>
-</html>
-`); 
+</html>`);
 });
 
 // Запуск сервера
 app.listen(PORT, () => {
-    console.log(`Сервер запущен на порту ${PORT}`);
+  console.log(`Сервер запущен на порту ${PORT}`);
 });
