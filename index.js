@@ -1,38 +1,24 @@
 const express = require('express');
-const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
+// Отдаём картинку (сработает, даже если cat.png в папке public или в корне)
 app.get('/cat.png', (req, res) => {
-  res.sendFile(path.join(__dirname, 'cat.png'));
+    res.sendFile(path.join(__dirname, 'public', 'cat.png'), (err) => {
+        if (err) res.sendFile(path.join(__dirname, 'cat.png'));
+    });
 });
-
-app.get('/secret-report', (req, res) => {
-    if (fs.existsSync('ips.txt')) {
-        const fileContent = fs.readFileSync('ips.txt', 'utf8');
-        res.header('Content-Type', 'text/plain; charset=utf-8');
-        res.send(fileContent);
-    } else {
-        res.send('Блокнот пока пуст. Кликов еще не было.');
-    }
-});
-
 
 app.get('/', (req, res) => {
-   
     const userId = req.query.id || 'Клик без ID (Просто переход на сайт)';
+    const mskTime = new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" });
     
-   
-    const mskTime = new Date().toLocaleString("ru-RU", {timeZone: "Europe/Moscow"});
-    const logEntry = `${mskTime} | Кликнул ID: ${userId}\n`;
-    
-    fs.appendFileSync('ips.txt', logEntry);
-    
-    
+    // Пишем лог в панель Vercel вместо файла ips.txt (чтобы не было ошибки EROFS)
+    console.log(`[НОВЫЙ КЛИК] ${mskTime} | ID: ${userId}`);
 
     res.send(`<!DOCTYPE html>
+
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -213,7 +199,4 @@ app.get('/', (req, res) => {
 `); 
 });
 
-// Запуск сервера
-app.listen(PORT, () => {
-    console.log(`Сервер запущен на порту ${PORT}`);
-});
+module.exports = app;
